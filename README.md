@@ -64,6 +64,8 @@ LICENSE
 
 ## Quickstart
 
+**→ Full walkthrough with copy-paste bootstrap prompts: [docs/getting-started.md](docs/getting-started.md)** — no fancy UI; the system is two Claude Code sessions working together, with you controlling the director. Condensed version:
+
 1. Copy `RELAY.md` and the `templates/` files into a `relay/` folder inside your project.
 2. Start two agent sessions (e.g. two Claude Code windows):
    - Session A gets `docs/director-role.md` as its role instructions.
