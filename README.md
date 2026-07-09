@@ -90,6 +90,14 @@ Full detail in [docs/gates.md](docs/gates.md).
 - **Verify outputs with evidence, not reports.** The director extracts frames from delivered files and checks them against the brief. "The engine said it's done" is not verification.
 - **The append-log makes the relay gap-proof.** Live channel files are overwrite-in-place; every message is *also* appended to `log.md`. If a session misses a message, it catches up from the log.
 
+## Companion project: Backlot
+
+This pattern was extracted from a working pipeline whose engine half is also open source:
+**[Backlot](https://github.com/OWNER/backlot)** — a local AI render engine (ComfyUI workflow
+registry + MCP server + web studio + Blender bridge + QC suite). Backlot ships an engine-side
+summary of this relay protocol and defers here for the canonical spec. The two repos are designed
+to be used together, but neither requires the other.
+
 ## Testing status
 
 The protocol itself is distilled from weeks of production use (100+ message exchanges between two
