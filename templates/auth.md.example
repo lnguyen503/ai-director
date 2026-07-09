@@ -1,0 +1,13 @@
+# auth.md — HUMAN-ONLY authorization file
+#
+# Copy this to relay/auth.md. Only the human ever writes it.
+# The director session must never create, write, or edit that file.
+# One line per grant: exact scope, dollar cap, used once.
+#
+# Format:
+#   AUTH <YYYY-MM-DD>: <scope, incl. $ cap> — <initials>
+#
+# Examples (delete these):
+
+AUTH 2026-01-15: job-42 hero-shot A/B, model-X vs model-Y, cap $2 — H
+AUTH 2026-01-16: job-42 final frontier pass, cap $8 — H
