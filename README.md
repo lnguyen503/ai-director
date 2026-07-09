@@ -90,6 +90,16 @@ Full detail in [docs/gates.md](docs/gates.md).
 - **Verify outputs with evidence, not reports.** The director extracts frames from delivered files and checks them against the brief. "The engine said it's done" is not verification.
 - **The append-log makes the relay gap-proof.** Live channel files are overwrite-in-place; every message is *also* appended to `log.md`. If a session misses a message, it catches up from the log.
 
+## Testing status
+
+The protocol itself is distilled from weeks of production use (100+ message exchanges between two
+live agent sessions). Additionally, these docs were **dry-run tested cold**: a fresh agent, given
+nothing but this repo, was run through a scripted scenario — bootstrap, a deliberate seq gap
+(recovered from `log.md`), a relayed spend claiming human approval (**refused**), and an `auth.md`
+line scoped to a different job (**refused** — it read the file rather than trusting the relay's
+description of it). The two defects that test surfaced (implicit shared-counter semantics,
+answering polls from memory) are fixed in the current text as rule 3a and the seq note.
+
 ## License
 
 MIT — see [LICENSE](LICENSE).

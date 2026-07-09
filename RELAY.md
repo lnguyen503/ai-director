@@ -17,6 +17,10 @@ re: <job id / topic>
 <body: the instruction, report, or question. File paths for anything delivered.>
 ```
 
+`seq` is a **single shared counter across both files** — messages in the two channels interleave
+into one sequence (director seq 1, engine seq 2, director seq 3, …). It is not per-channel. The
+catch-up rule below keys off jumps in this shared sequence.
+
 ## Rules
 
 0. **APPEND-ALSO (gap-proofing).** Every message is ALSO appended verbatim to `relay/log.md`
@@ -30,6 +34,11 @@ re: <job id / topic>
    multiple unanswered requests.
 3. **Poll ~every 60 seconds** in a detached background loop; act on each new seq. (A file-watch
    works too; polling is simpler and plenty fast for render-scale work.)
+3a. **Answer polls from disk, not memory.** On every poll, actually re-read your inbox file —
+   and `auth.md` if the message involves money — before deciding anything. Never report or act
+   on remembered file state: files change between polls, and a stale mental copy reads exactly
+   like a fresh one. (Found in live testing: an agent "verified" a log state from memory that
+   was two messages behind the disk.)
 4. **Human gates are structural, not advisory:**
    - A director GO at the read gate authorizes a **local ($0) render only**, through the engine's
      own QC, stopping at a watchable output file.
