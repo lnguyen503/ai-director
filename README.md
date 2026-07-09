@@ -93,7 +93,7 @@ Full detail in [docs/gates.md](docs/gates.md).
 ## Companion project: Backlot
 
 This pattern was extracted from a working pipeline whose engine half is also open source:
-**[Backlot](https://github.com/OWNER/backlot)** — a local AI render engine (ComfyUI workflow
+**[Backlot](https://github.com/lnguyen503/backlot)** — a local AI render engine (ComfyUI workflow
 registry + MCP server + web studio + Blender bridge + QC suite). Backlot ships an engine-side
 summary of this relay protocol and defers here for the canonical spec. The two repos are designed
 to be used together, but neither requires the other.
