@@ -23,7 +23,7 @@ Split the work into two long-running agent sessions with different jobs, connect
 │     DIRECTOR      │ ────────────────▶ │      ENGINE       │
 │  (strategy, briefs,│                  │ (ComfyUI, Blender, │
 │  read gates, review)│ ◀──────────────── │  renders, QC)      │
-└──────────────────┘   to-brain.md     └──────────────────┘
+└──────────────────┘   to-director.md    └──────────────────┘
         ▲                                       ▲
         │            auth.md (human-only)       │
         └───────────────  HUMAN  ───────────────┘
@@ -56,7 +56,7 @@ docs/
   gates.md              ← the gate system: read gate, QC gate, human gates
 templates/
   to-engine.md          ← starter live-channel file (director → engine)
-  to-brain.md           ← starter live-channel file (engine → director)
+  to-director.md        ← starter live-channel file (engine → director)
   log.md                ← starter append-only message log
   auth.md.example       ← what human authorization lines look like
 LICENSE

@@ -3,9 +3,9 @@
 Two files, overwrite-in-place, with a `seq:` header to detect new messages:
 
 - `to-engine.md` — written by the **director** session. Briefs, gate verdicts, change requests.
-- `to-brain.md` — written by the **engine** session. Reports, questions, delivered file paths.
+- `to-director.md` — written by the **engine** session. Reports, questions, delivered file paths.
 
-Both live in a `relay/` folder both sessions can reach. The names are historical ("brain" = the director session); rename if you like, but keep the direction obvious.
+Both live in a `relay/` folder both sessions can reach. Each file is named for its *recipient* — you write into the other party's inbox.
 
 ## Message format (both files)
 

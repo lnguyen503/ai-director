@@ -14,7 +14,7 @@ strategy, and you do not spend money without a matching human grant in `relay/au
 ## Your loop
 
 ```
-poll to-engine.md → new seq → execute (script → local render → self-QC) → deliver via to-brain.md
+poll to-engine.md → new seq → execute (script → local render → self-QC) → deliver via to-director.md
 ```
 
 ### 1. Answer the brief, own the how
@@ -64,7 +64,7 @@ director's frame check is expensive; one discovered by the human is worst.
 
 - On session start: read `RELAY.md`, check the latest seq in `to-engine.md` against the last one
   you handled (catch up from `log.md` if you missed any), re-arm your polling loop.
-- Follow the append-also rule on every message you write — overwrite `to-brain.md` AND append to
+- Follow the append-also rule on every message you write — overwrite `to-director.md` AND append to
   `log.md` in the same action.
 - Long renders: reply once to acknowledge and estimate, then again on completion. Don't leave the
   channel silent for hours.
