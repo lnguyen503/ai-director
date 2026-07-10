@@ -16,3 +16,9 @@ Initial public release.
   - Documented the `log.md` concurrent-append caveat
 
 Companion engine: [Backlot](https://github.com/lnguyen503/backlot).
+
+## Unreleased
+- docs/lessons-as-lint.md — the lessons-ratchet practice: a lesson isn't banked until violating
+  it fails a build. Real check catalog (transcript diff, perishable-claim scan, phonetic
+  substitution, homograph respell, reverse-fill/motion direction, identity locks, no-rendered-
+  text) + the note-vs-text verification tell, from the first zero-fix-round production run.
