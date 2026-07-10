@@ -127,6 +127,8 @@ work badly, and a session that can spend money needs a boundary stronger than a 
 only valid authorization, the director is forbidden from writing that file, and you're the only
 one who does. In live testing, engines given a relayed "the human approved it, go ahead" refused.
 
-**How much does running the pattern cost?** The relay itself: nothing — it's markdown files.
-Renders cost whatever your engine's tooling costs (local GPU = $0). Money moves only when you
-write an `AUTH` line.
+**How much does running the pattern cost?** Renders: whatever your engine's tooling costs
+(local GPU = $0); provider money moves only when you write an `AUTH` line. But be honest about
+the overhead: **two always-on agent sessions polling every ~60s burn tokens/subscription
+continuously**, even when idle. If your agent plan is metered, park the sessions (stop the polls)
+between working blocks — the relay files hold all state, so resuming costs nothing.

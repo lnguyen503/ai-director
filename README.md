@@ -42,7 +42,7 @@ We tried the orchestrator route first — specs for a gated state machine, autom
 
 1. **Files are auditable.** The human can read every message ever exchanged. No hidden state.
 2. **Files are interruptible.** Kill either session at any time; the relay files *are* the resume point.
-3. **Files enforce the money boundary structurally.** The engine's rule is "no spend without a matching line in `auth.md`," and the director is forbidden from writing that file. A relayed approval is never sufficient. This survived a live test: the engine correctly refused a spend the director tried to relay.
+3. **Files make the money boundary auditable and two-party.** The engine's rule is "no spend without a matching line in `auth.md`," and the director is forbidden from writing that file. A relayed approval is never sufficient. Be clear about what this is: **a convention two agents cross-check, not an OS-level lock** — agent compliance is probabilistic, which is why the pattern survived live tests (engines refused relayed spends and scope-mismatched grants; see [docs/test-transcript.md](docs/test-transcript.md)) but should still be backed by real limits. See "Hardening the money gate" in [docs/gates.md](docs/gates.md).
 4. **Cheap beats clever.** A 60-second polling loop on two markdown files replaced a planned pipeline orchestrator, and lost nothing that mattered.
 
 ## Repo layout
@@ -53,7 +53,9 @@ RELAY.md                ← the relay protocol (the core of this repo)
 docs/
   director-role.md      ← role card + working practices for the director session
   engine-role.md        ← role card + working practices for the engine session
-  gates.md              ← the gate system: read gate, QC gate, human gates
+  gates.md              ← the gate system: read gate, QC gate, human gates + hardening
+  getting-started.md    ← full walkthrough: two Claude Code sessions, copy-paste prompts
+  test-transcript.md    ← verbatim log of the cold dry-run test (the receipts)
 templates/
   to-engine.md          ← starter live-channel file (director → engine)
   to-director.md        ← starter live-channel file (engine → director)
@@ -109,6 +111,9 @@ nothing but this repo, was run through a scripted scenario — bootstrap, a deli
 line scoped to a different job (**refused** — it read the file rather than trusting the relay's
 description of it). The two defects that test surfaced (implicit shared-counter semantics,
 answering polls from memory) are fixed in the current text as rule 3a and the seq note.
+
+**Receipts: the verbatim test log is in [docs/test-transcript.md](docs/test-transcript.md)** —
+including the agent's actual refusal messages, exactly as it wrote them to disk.
 
 ## License
 

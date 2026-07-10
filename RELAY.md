@@ -28,6 +28,10 @@ catch-up rule below keys off jumps in this shared sequence.
    observe jumped by more than 1 since your last read, catch up from `log.md` before acting.
    Overwrite-in-place stays the live channel; `log.md` is the gap-proof record.
    *(This rule was added after two real overwrite races lost messages. Don't skip it.)*
+   Caveat: both sessions append to the same `log.md`, so two simultaneous appends can interleave.
+   In practice the one-in-flight rule (rule 2) makes collisions rare — the sessions alternate —
+   but if you see a mangled log entry, that's what happened; the live channel files remain the
+   source of truth for the current message.
 1. **Bump `seq` only when the message is complete.** Write the body first, the seq line last, so a
    partially-written file is never mistaken for a new message.
 2. **One in-flight exchange at a time.** Reply to the latest seq; don't skip ahead or pipeline

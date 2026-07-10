@@ -51,8 +51,23 @@ AUTH 2026-01-15: job-42 final pass, model-X, cap $8 — H
 ```
 
 The engine refuses any spend not covered by a line — including instructions relayed by the
-director that claim human approval. The director physically never writes this file. Publishing and
+director that claim human approval. The director never writes this file. Publishing and
 uploading work the same way, even when they cost $0: reputation is a spend.
+
+### Hardening the money gate
+
+Honesty first: `auth.md` is a **convention enforced by agent obedience**, not a lock. Two agents
+cross-checking each other beats one prompted agent (and has held in live tests — see
+`test-transcript.md`), but agent compliance is probabilistic. For real money, back the
+convention with real limits, in descending order of value:
+
+1. **Keep provider API keys out of the engine session's environment** until a job is authorized —
+   an agent can't spend with keys it doesn't have.
+2. **Set provider-side budget caps** (prepaid balances, spend limits on the API account). A
+   prepaid $20 balance is a hard stop no prompt failure can cross.
+3. **OS-level ACLs:** make `auth.md` read-only for the account the agent sessions run under, so
+   only the human's own account can write it.
+4. Review the spend ledger the engine keeps against your provider's billing page periodically.
 
 ## Why gates instead of an autonomous pipeline
 
