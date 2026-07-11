@@ -4,6 +4,8 @@
 
 No frameworks, no servers, no message queues. The entire coordination layer is a handful of markdown files that a human can read, audit, or override at any moment.
 
+> 🎬 **This pattern runs a real channel.** Every episode of [**Gather Round**](https://www.youtube.com/@GatherRoundStory) — an AI-made story series — is written, rendered, and quality-gated through exactly this relay. The channel is the live demo.
+
 ---
 
 ## The problem this solves
